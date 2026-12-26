@@ -70,13 +70,13 @@
 
     <p>This helped me understand the following topics more deeply: Python, Database Queries, AJAX, Styling with CSS.</p>
 
-    <div style="display: flex; flex-direction: column; gap: 5px;">
+    <div class="details-group">
         <details>
             <summary>
                 Original Version
             </summary>
             <div class="details-content">
-                <video class="bw-video" src="media/BW-Website-06.2026.mp4" controls autoplay muted playsinline
+                <video class="landscape-video" src="media/BW-Website-06.2026.mp4" controls autoplay muted playsinline
                     loop></video>
             </div>
         </details>
@@ -85,15 +85,13 @@
             <summary>
                 Overhauled Version
             </summary>
-            <div class="details-content">
                 <p>
                     I visually overhauled the website with the help of <b>tailwindcss</b> and refactored a lot of the code to 
                     have cleaner code and higher code quality using skills I learned on the internet and in my internship. 
                 </p>                
 
-                <video class="bw-video" src="media/BW-Website-12.2026.mp4" controls autoplay muted playsinline loop></video>
-                <video class="bw-video" src="media/Darkmode-BW-Website-12.2026.mp4" controls autoplay muted playsinline loop></video>
-            </div>
+                <video class="landscape-video" src="media/BW-Website-12.2026.mp4" controls autoplay muted playsinline loop></video>
+                <video class="landscape-video" src="media/Darkmode-BW-Website-12.2026.mp4" controls autoplay muted playsinline loop></video>
         </details>
     </div>
 </section>
@@ -104,49 +102,55 @@
             <h1>Android Development</h1>
             <p>In summer '25 I took part in the official Android Developer course. These are some Apps I developed on my own using the knowledge gained.</p>
 
-            <h2>🧠 Train Your Brain</h2>
-            <div class="video-container">
-                <video src="media/Train_Your_Brain_Video.mp4" controls autoplay muted playsinline loop></video>
+            <div class="details-group">
+                <details>
+                    <summary>
+                        🧠 Train Your Brain
+                    </summary>
+                    <video src="media/Train_Your_Brain_Video.mp4" class="phone-video" controls autoplay muted playsinline
+                        loop></video>
+                    <p>An App challenging you to remember the sequence of blinking buttons. The user then recreates this sequence by
+                        memory.</p>
+
+                </details>
+            
+            
+                <details>
+                    <summary>
+                        🌍 Name The Domain v1
+                    </summary>
+                    <video src="media/Name_The_Domain_Video.mp4" class="phone-video" controls autoplay muted playsinline
+                        loop></video>
+                    <p>Playing GeoGuessr, I couldn't reliably identify domains I came across. So I created an app to practise and
+                        quiz me. It has two Game Modes:</p>
+                    <ul>
+                        <li>4 Answers</li>
+                        <li>Typing - with a TextField input and a hint button</li>
+                    </ul>
+                    <p>Further I implemented functionality to change whether domains or countries are queried.</p>
+
+                </details>
+            
+            
+                <details>
+                    <summary>
+                        🌍 Name The Domain v2
+                    </summary>
+                    <video src="media/v2_Name_The_Domain_Video.mp4" class="phone-video" controls autoplay muted playsinline
+                        loop></video>
+                    <p>I kept developing and added</p>
+                    <ul>
+                        <li>a difficulty system - for Hard Mode my custom algorithm finds the entries that start with the same
+                            letter as the correct answer</li>
+                        <li>a user streak system</li>
+                        <li>an info page</li>
+                    </ul>
+                    <p>Additionally, I applied best practises in programming (like encapsulation) and overhauled the GUI to look
+                        better.</p>
+
+                </details>
+
             </div>
-            <p>An App challenging you to remember the sequence of blinking buttons. The user then recreates this sequence by memory.</p>
-
-            
-
-
-
-            <div class="smallMargin"></div>
-
-
-
-            <h2>🌍 Name The Domain v1</h2>
-            
-
-            <p>Playing GeoGuessr, I couldn't reliably identify domains I came across. So I created an app to practise and quiz me. It has two Game Modes:</p>
-                <ul>
-                <li>4 Answers</li>
-                <li>Typing - with a TextField input and a hint button</li>
-                </ul>
-                <p>Further I implemented functionality to change whether domains or countries are queried.</p>
-            
-                <div class="video-container">
-                    <video playsinline src="media/Name_The_Domain_Video.mp4" controls autoplay muted playsinline loop></video>
-                </div>
-
-            <h2>🌍 Name The Domain v2</h2>
-            <div class="video-container">
-                <video src="media/v2_Name_The_Domain_Video.mp4" controls autoplay muted playsinline loop></video>
-            </div>
-            <p>I kept developing and added</p>
-            <ul>
-                <li>a difficulty system - for Hard Mode my custom algorithm finds the entries that start with the same letter as the correct answer</li>
-                <li>a user streak system</li>
-                <li>an info page</li>
-                </ul>
-                <p>Additionally, I applied best practises in programming (like encapsulation) and overhauled the GUI to look better
-            </p>
-            
-
-
 
         </section>
 
@@ -155,15 +159,18 @@
         <section id="JavaApps">
             <h1>Java Apps</h1>
             <p>For over 2 years, I developed applications in the context of various university courses.
-                Outside of uni courses, I created a console based application to coordinate files for 3D printing.
+                Outside of uni courses, I created a console based application to help coordinate files for 3D printing.
             </p>
 
-            <div class="smallMargin"></div>
+            <details>
+                <summary>
+                    🔠 Scrabble Cheater
+                </summary>
+                <p>For an input of letters, the program creates permutations and looks for them in a dictionary. Outputting words to play in Scrabble.</p>
+                <video class="landscape-video" src="media/Scrabble_Cheater_Video.mp4" controls autoplay muted playsinline loop></video>
 
-            <h2>🔠 The Scrabble Cheater</h2>
-            <p>For an input of letters, the program creates permutations and looks for them in a dictionary. Outputting words to play in Scrabble.</p>
-            <video class="scrabble_video" src="media/Scrabble_Cheater_Video.mp4" controls autoplay muted playsinline loop></video>
-        </section>
+            </details>
+         </section>
 
         <div class="separator"></div>
 
@@ -199,8 +206,9 @@
             <h1>Education</h1>
             <h2 onclick="window.open('https://www.htw-berlin.de/en', '_blank');" style="cursor:pointer">🎓 HTW - University of Applied Sciences Berlin</h2>
             <ul>
-                <li>undergraduate of International Media and Computer Science</li>
-                <li>expected graduation: Bachelor of Science - June 2027</li>
+                <li>undergraduate of <a href="https://imi-bachelor.htw-berlin.de">
+                        International Media and Computer Science</a></li>
+                <li>expected graduation: Bachelor of Science - June 2028</li>
             </ul>
 
             <div class="smallMargin"></div>
@@ -223,7 +231,7 @@
             <div class="smallMargin"></div>
 
             <h2>🏐 Playing Volleyball</h2>
-            <p>Active volleyball team-player - since 2013. Several years of this as team captain.</p>
+            <p>Active volleyball team-player since 2013. Several years of this as team captain.</p>
             
             <div class="smallMargin"></div>
             
