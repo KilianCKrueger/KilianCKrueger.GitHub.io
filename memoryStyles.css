@@ -191,6 +191,23 @@ input[type="text"]:focus {
 }
 
 
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: rgb(125, 59, 71);
+}
+
+footer a {
+  color: #f2f2f2;
+  font-size: 16px;
+}
+
+footer a:hover {
+  color: #E9B15A;
+  text-decoration: underline;
+}
+
 @media  (max-width: 1080px) {
 
     .navbar a[href="index.html#Education"],

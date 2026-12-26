@@ -283,6 +283,23 @@ header {
 }
 
 
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: rgb(125, 59, 71);
+}
+
+footer a {
+  color: var(--text-color);
+  font-size: 16px;
+}
+
+footer a:hover {
+  color: var(--highlight-orange);
+  text-decoration: underline;
+}
+
 @media (max-width: 1080px) {
 
 
