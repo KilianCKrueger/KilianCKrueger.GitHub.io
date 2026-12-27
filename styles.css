@@ -107,14 +107,23 @@ details p {
   padding-top: 5px;
 }
 
+details p a,
+details li a {
+  color: inherit;
+}
+
 details video {
   width: 100%;
 }
 
-.details-group {
+.basic-column {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+#Contact {
+  margin-top: 35px;
 }
 
 .smallMargin {
@@ -267,7 +276,7 @@ header {
 
 
 .button-link {
-  display: inline-block;
+  display: block;
   background-color: var(--highlight-orange);
   color: var(--highlight-color);
   padding: 15px 30px;
@@ -275,6 +284,7 @@ header {
   text-decoration: none;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   text-shadow: none;
+  font-size: 22px;
 }
 
 .button-container {

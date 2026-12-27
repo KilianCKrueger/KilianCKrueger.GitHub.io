@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="memoryStyles.css">
 </head>
 
-<body onload="buildGame();">
+<body>
     <header>
         <nav class="navbar">
             <a class="active" href="index.html#AboutMe">Kilian Clemens Krüger - Portfolio</a>
@@ -27,7 +27,9 @@
         <div id="addWhenWin"></div>
         <label for="tags"></label>
         <input id="tags" type="text" name="tags" placeholder="gifs of topic..." autofocus>
-        <button id="startButton" onClick="buildGame()">search</button>
+        <p class="giphy-notice">By clicking the button, you agree that GIFs are loaded from GIPHY (USA). Your IP address and
+            search term will be sent to GIPHY. <a href="datenschutz.html#Giphy">Privacy policy (German)</a></p>
+        <button id="startButton" onClick="buildGame()">load GIFs &amp; play</button>
 
         
     </section>
@@ -35,35 +37,35 @@
     <div class="memory_cards">
         <img
             onclick="setupPattern(0)" id="gif0"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">
+            src="media/memory-card-back.png" alt="">
 
         <img
             onclick="setupPattern(1)" id="gif1"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">
+            src="media/memory-card-back.png" alt="">
         
         <img
             onclick="setupPattern(2)" id="gif2"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">
+            src="media/memory-card-back.png" alt="">
 
         <img
             onclick="setupPattern(3)" id="gif3"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">
+            src="media/memory-card-back.png" alt="">
 
         <img
             onclick="setupPattern(4)" id="gif4"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">
+            src="media/memory-card-back.png" alt="">
         
         <img
             onclick="setupPattern(5)" id="gif5"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">
+            src="media/memory-card-back.png" alt="">
 
         <img
             onclick="setupPattern(6)" id="gif6"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">
+            src="media/memory-card-back.png" alt="">
 
         <img
             onclick="setupPattern(7)" id="gif7"
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif">    
+            src="media/memory-card-back.png" alt="">    
     </div>
 
     
@@ -71,12 +73,15 @@
     <section class="centered">
 
         <h2>with the current most popular gifs of a topic</h2>
+        <p>The GIFs are selected automatically by GIPHY's search. I have no influence on which ones appear.
+            Only GIFs rated G (suitable for all ages) are requested.</p>
         <p>The API is limited - so there are only 25 games per hour.</p>
         <div class="separator"></div>
 
     </section>
 
     <script>
+        const CARD_BACK = "media/memory-card-back.png";
         const examples = ["Grogu", "The Hobbit", "Marvels Spiderman", "The Dark Knight", "Cute Kittens", "Puppies", "Minecraft Build", "Skywalker", "Comics"];
         let distribution = [];
         let correct = [];
@@ -114,7 +119,7 @@
             // reset whole board to white gif
             for (let f = 0; f < 8; f++) {
                 let el = document.getElementById("gif" + f.toString());
-                el.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif";
+                el.src = CARD_BACK;
                 chosen = [];
                 check = "";
                 count = 1;
@@ -133,6 +138,11 @@
 
 
         function setupPattern(i) {
+            // no gifs loaded yet (game not started or request still running)
+            if (sources.length < 4) {
+                return;
+            }
+
             if (!chosen.includes(i) && !correct.includes(i)) {
 
                 tries++;
@@ -182,9 +192,9 @@
         function resetFalseGifPair() {
             if (chosen.length == 2) {
                 let a = document.getElementById("gif" + chosen[0].toString());
-                a.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif";
+                a.src = CARD_BACK;
                 a = document.getElementById("gif" + chosen[1].toString());
-                a.src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGF0NmZmY20zY2Npd3NvM3lpMG0ycTZ2dGp1anpmejh1bzJrZ3E3YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/muAUmp8STHaRjblClO/giphy.gif";
+                a.src = CARD_BACK;
                 chosen = [];
             }
         }
